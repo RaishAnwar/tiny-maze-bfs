@@ -1,20 +1,7 @@
-import os
-
-entry = next(os.scandir('/input'))
-data = open(entry.path).read().split()[1:]
-output = open('/output/' + entry.name.replace('.in', '.out'), 'w')
-while data:
-    rows, cols = map(int, data[:2])
-    width = cols + 1
-    grid = '#' * width + '#'.join(data[2:rows + 2]) + '#' * width
-    data = data[rows + 2:]
-    dist = [-1] * len(grid)
-    start = grid.find('E')
-    dist[start] = 0
-    queue = [start]
-    for pos in queue:
-        for nxt in (pos - 1, pos + 1, pos - width, pos + width):
-            if grid[nxt] != '#' and dist[nxt] < 0:
-                dist[nxt] = dist[pos] + 1
-                queue.append(nxt)
-    print(dist[grid.find('S')], file=output)
+import os;f,=os.listdir('/input');a=open('/input/'+f).read().split()[1:];w=open('/output/'+f[:-2]+'out','w')
+while a:
+ R,C=map(int,a[:2]);g='#'*-~C+'#'.join(a[2:R+2])+'#'*-~C;a=a[R+2:];d={g.find('S'):0};q=[*d]
+ for x in q:
+  for n in x-1,x+1,x+~C,x-~C:
+   if g[n]>'#'and n not in d:d[n]=d[x]+1;q+=n,
+ print(d.get(g.find('E'),-1),file=w)
